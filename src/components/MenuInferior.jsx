@@ -1,31 +1,60 @@
+
+import { NavLink, useLocation } from 'react-router';
+
 import nevera from '../images/nevera.png';
 import recetas from '../images/recetas.png';
 import calendario from '../images/calendario.png';
+
 export default function MenuInferior() {
+  const { pathname } = useLocation();
+
   return (
     <nav className="pestanas" aria-label="Menú principal">
-      <button
-        type="button"
-        className="activa"
-        aria-current="page"
+      <NavLink
+        to="/"
+        end
+        className={({ isActive }) => isActive ? 'activa' : ''}
+        aria-label="Mi nevera"
       >
-        <span> <img src={nevera} alt="logotip" style={{width: '30px', objectFit:'cover'}}/></span>
-      </button>
+        <span>
+          <img
+            src={nevera}
+            alt=""
+            style={{ width: '30px', objectFit: 'cover' }}
+          />
+        </span>
+      </NavLink>
+
+      <NavLink
+        to="/recetas"
+        className={({ isActive }) =>
+          isActive || pathname.startsWith('/receta/')
+            ? 'activa'
+            : ''
+        }
+        aria-label="Recetas"
+      >
+        <span>
+          <img
+            src={recetas}
+            alt=""
+            style={{ width: '30px', objectFit: 'cover' }}
+          />
+        </span>
+      </NavLink>
 
       <button
         type="button"
         disabled
-        title="Disponible en el Sprint 2"
-      >
-        <span> <img src={recetas} alt="logotip" style={{width: '30px', objectFit:'cover'}}/></span>
-      </button>
 
-      <button
-        type="button"
-        disabled
-        title="Disponible en el Sprint 3"
       >
-        <span> <img src={calendario} alt="logotip" style={{width: '30px', objectFit:'cover'}}/></span>
+        <span>
+          <img
+            src={calendario}
+            alt=""
+            style={{ width: '30px', objectFit: 'cover' }}
+          />
+        </span>
       </button>
     </nav>
   );
