@@ -1,8 +1,10 @@
-
 import Inicio from './pages/Inicio.jsx';
 import MenuInferior from './components/MenuInferior.jsx';
+import useNevera from './hooks/useNevera.js';
 
 export default function App() {
+  const { productos, agregarProducto } = useNevera();
+
   return (
     <>
       <header className="cabecera">
@@ -10,7 +12,10 @@ export default function App() {
       </header>
 
       <main className="fridgy-contenido">
-        <Inicio />
+        <Inicio
+          productos={productos}
+          onAnadir={agregarProducto}
+        />
       </main>
 
       <MenuInferior />
