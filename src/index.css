@@ -421,3 +421,35 @@ h1, h2, h3 { font-family: var(--fuente-titulos); }
 .alcance-s3 { border-color: #C4791F; }
 
 
+
+/* Sprint 2: ficha de receta */
+
+.imagen-receta {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: var(--radio);
+}
+
+.ingrediente-receta {
+  flex-wrap: wrap;
+}
+
+.ingrediente-receta .tag {
+  margin-left: auto;
+}
+
+.ingrediente-disponible {
+  background: #DCEFE6;
+  color: #1E5A45;
+}
+
+.ingrediente-no-identificado {
+  background: #FBEBCF;
+  color: #7A4E0C;
+}
+
+.instrucciones-receta {
+  white-space: pre-line;
+  line-height: 1.6;
+}
