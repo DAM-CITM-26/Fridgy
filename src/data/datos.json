@@ -5,35 +5,35 @@
       "nombre": "Leche de avena",
       "cantidad": 1,
       "unidad": "l",
-      "caduca": "2026-11-18"
+      "caduca": "2026-12-05"
     },
     {
       "id": 2,
       "nombre": "Huevos",
       "cantidad": 6,
       "unidad": "ud",
-      "caduca": "2026-11-25"
+      "caduca": "2027-01-25"
     },
     {
       "id": 3,
       "nombre": "Espinacas",
       "cantidad": 200,
       "unidad": "g",
-      "caduca": "2026-11-17"
+      "caduca": "2026-12-17"
     },
     {
       "id": 4,
       "nombre": "Yogur natural",
       "cantidad": 4,
       "unidad": "ud",
-      "caduca": "2026-11-15"
+      "caduca": "2026-12-15"
     },
     {
       "id": 5,
       "nombre": "Tomates",
       "cantidad": 5,
       "unidad": "ud",
-      "caduca": "2026-11-21"
+      "caduca": "2026-12-21"
     },
     {
       "id": 6,
