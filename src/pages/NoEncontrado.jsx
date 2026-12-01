@@ -10,7 +10,7 @@ export default function NoEncontrado() {
         La página que buscas no existe.
       </p>
 
-      <Link to="/" className="btn enlace-btn">
+      <Link to="/" className="btn">
         Volver a Mi nevera
       </Link>
     </section>

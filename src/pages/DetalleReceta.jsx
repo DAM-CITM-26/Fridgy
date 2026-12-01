@@ -62,7 +62,7 @@ export default function DetalleReceta({ productos }) {
   return (
     <article className="stack">
 
-      <Link to="/recetas">
+      <Link to="/recetas" className="btn">
         ← Volver a recetas
       </Link>
 
