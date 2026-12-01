@@ -218,6 +218,7 @@ main {
 /* Botones */
 .btn {
   border: none;
+  text-decoration: none;
   border-radius: 999px;
   padding: 10px 18px;
   font: inherit;
