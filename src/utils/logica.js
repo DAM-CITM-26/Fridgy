@@ -44,3 +44,12 @@ export function ordenarPorCaducidad(productos) {
 export function anadirProducto(productos, producto) {
   return [...productos, producto];
 }
+
+
+
+export function textoCaducidad(dias) {
+  if (dias < 0) return 'Caducado';
+  if (dias === 0) return 'Hoy';
+  if (dias === 1) return '1 día';
+  return `${dias} días`;
+}

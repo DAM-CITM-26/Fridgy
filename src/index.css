@@ -454,3 +454,25 @@ h1, h2, h3 { font-family: var(--fuente-titulos); }
   white-space: pre-line;
   line-height: 1.6;
 }
+
+.tag {
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag--caducado {
+  background-color: #f8dede;
+  color: #842020;
+}
+
+.tag--caduca-pronto {
+  background-color: #ffedd0;
+  color: #925000;
+}
+
+.tag--en-buen-estado {
+  background-color: #dff1e8;
+  color: #145b46;
+}

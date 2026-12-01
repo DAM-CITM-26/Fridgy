@@ -10,6 +10,7 @@ import NoEncontrado from './pages/NoEncontrado.jsx';
 import useNevera from './hooks/useNevera.js';
 
 export default function App() {
+  
   const { productos, agregarProducto } = useNevera();
 
   return (
