@@ -28,4 +28,71 @@ export function adaptarRecetaDetalle(receta) {
     ingredientes,
     instrucciones: receta.strInstructions || ''
   };
+  
+}
+
+const EQUIVALENCIAS = {
+  egg: 'huevo',
+  eggs: 'huevo',
+  huevo: 'huevo',
+  huevos: 'huevo',
+
+  tomato: 'tomate',
+  tomatoes: 'tomate',
+  tomate: 'tomate',
+  tomates: 'tomate',
+
+  onion: 'cebolla',
+  onions: 'cebolla',
+  cebolla: 'cebolla',
+  cebollas: 'cebolla',
+
+  milk: 'leche',
+  leche: 'leche',
+
+  rice: 'arroz',
+  arroz: 'arroz',
+
+  chicken: 'pollo',
+  pollo: 'pollo',
+
+  potato: 'patata',
+  potatoes: 'patata',
+  patata: 'patata',
+  patatas: 'patata'
+};
+
+/* Normalizar los nombres para poder compararlos */
+function normalizarNombre(nombre) {
+  return String(nombre ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+
+/* Obtener el nombre común de un ingrediente */
+function nombreComparable(nombre) {
+  const texto = normalizarNombre(nombre);
+
+  return EQUIVALENCIAS[texto] || texto;
+}
+
+/* Comparar ingredientes de receta y nevera */
+export function compararIngredientes(ingredientes, productos) {
+  const nombresNevera = new Set(
+    productos
+      .map((producto) => nombreComparable(producto.nombre))
+      .filter(Boolean)
+  );
+
+  return ingredientes.map((ingrediente) => {
+    const nombre = nombreComparable(ingrediente.nombre);
+
+    return {
+      ...ingrediente,
+      disponible: Boolean(nombre) && nombresNevera.has(nombre)
+    };
+  });
 }

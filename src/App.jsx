@@ -30,10 +30,12 @@ export default function App() {
           element={<Recetas />}
         />
 
+        
         <Route
           path="/receta/:id"
-          element={<DetalleReceta />}
+          element={<DetalleReceta productos={productos} />}
         />
+
 
         <Route
           path="*"

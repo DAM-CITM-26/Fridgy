@@ -127,3 +127,36 @@ Cada elemento del array ingredientes contiene:
 }
 ```
 
+## 2.5. Comparación de ingredientes con la nevera
+
+Para identificar los ingredientes disponibles, se ha creado
+la función `compararIngredientes` en `src/utils/recetas.js`.
+
+La función compara los nombres de los ingredientes de
+TheMealDB con los productos almacenados en la nevera.
+
+### Equivalencias utilizadas
+
+| Nombre en TheMealDB | Nombre en Fridgy |
+|---|---|
+| Egg, Eggs | Huevo, Huevos |
+| Tomato, Tomatoes | Tomate, Tomates |
+| Onion, Onions | Cebolla, Cebollas |
+| Milk | Leche |
+| Rice | Arroz |
+| Chicken | Pollo |
+| Potato, Potatoes | Patata, Patatas |
+
+### Criterios de comparación
+
+- Se ignoran las diferencias entre mayúsculas y minúsculas.
+- Se eliminan espacios adicionales y tildes.
+- Solo se utilizan equivalencias conocidas y coincidencias exactas.
+- No se realizan comparaciones aproximadas.
+- Si no se puede identificar una equivalencia fiable, el
+  ingrediente se muestra como "No identificado".
+- No se comprueba si la cantidad disponible es suficiente
+  para preparar la receta.
+
+Esta comparación evita indicar como disponible un
+ingrediente que no se puede identificar con seguridad.
