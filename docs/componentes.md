@@ -18,6 +18,7 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 | ListaRecetas | `src/components/ListaRecetas.jsx` | Recorre los resultados de búsqueda y muestra las tarjetas de recetas. |
 | FormularioCompra | `src/components/FormularioCompra.jsx` | Formulario controlado para añadir artículos a la lista de compra. |
 | FilaCompra | `src/components/FilaCompra.jsx` | Muestra un artículo y permite marcarlo como comprado o eliminarlo. |
+| AvisoCaducidad | `src/components/AvisoCaducidad.jsx` | Muestra los productos caducados y próximos a caducar. |
 
 ## 2. Pantallas
 
@@ -44,7 +45,7 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 |---|---|
 | `src/data/datos.json` | Contiene los productos de ejemplo de la nevera. |
 | `src/data/api.js` | Centraliza las consultas a TheMealDB. |
-| `src/utils/logica.js` | Contiene las funciones puras para gestionar la caducidad, ordenar productos y añadir o eliminar alimentos de la nevera. |
+| `src/utils/logica.js` | Contiene las funciones puras para gestionar productos, calcular su caducidad y clasificar los avisos. |
 | `src/utils/recetas.js` | Contiene las funciones para adaptar los datos de TheMealDB y comparar ingredientes. |
 | `src/utils/compra.js` | Contiene las funciones puras para añadir, marcar y eliminar artículos de compra. |
 
@@ -74,6 +75,16 @@ El hook actualiza el estado utilizando la función pura
 `eliminarProducto()` de `src/utils/logica.js`.
 
 Los cambios se conservan mediante `localStorage`.
+
+El componente `AvisoCaducidad.jsx` recibe los productos
+de la nevera y la fecha actual mediante props.
+
+Utiliza la función pura `clasificarAvisosCaducidad()`
+para identificar los alimentos caducados y los que
+caducan en los próximos tres días.
+
+Los avisos se actualizan cuando cambia la lista de
+productos, sin necesidad de crear un estado adicional.
 
 ## 6. Estado compartido y persistencia — Sprint 3
 
