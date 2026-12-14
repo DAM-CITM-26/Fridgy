@@ -46,6 +46,7 @@ export default function MenuInferior() {
       <button
         type="button"
         disabled
+        aria-label="Compra"
 
       >
         <span>
