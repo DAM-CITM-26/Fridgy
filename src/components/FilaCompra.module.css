@@ -1,0 +1,77 @@
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+
+  padding: var(--espacio-3);
+
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.descripcion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+
+  flex: 1;
+  min-width: 0;
+}
+
+.descripcion input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+
+  accent-color: var(--color-primario);
+}
+
+.informacion {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nombre {
+  overflow-wrap: anywhere;
+}
+
+.cantidad {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.comprado .nombre {
+  text-decoration: line-through;
+  color: var(--color-texto-suave);
+}
+
+.eliminar {
+  flex: none;
+
+  padding: 8px 10px;
+
+  border: 1px solid var(--color-peligro);
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--color-peligro);
+
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.descripcion input:focus-visible,
+.eliminar:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .fila {
+    align-items: flex-start;
+  }
+}

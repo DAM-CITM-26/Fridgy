@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router';
 
+import Compra from './pages/Compra.jsx';
 import Layout from './components/Layout.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Recetas from './pages/Recetas.jsx';
@@ -30,6 +31,11 @@ export default function App() {
         <Route
           path="*"
           element={<NoEncontrado />}
+        />
+
+        <Route
+          path="/compra"
+          element={<Compra />}
         />
 
       </Route>

@@ -1,0 +1,40 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.descripcion {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.grupo h3 {
+  font-size: 1rem;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.vacio {
+  padding: var(--espacio-4);
+
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+
+  color: var(--color-texto-suave);
+}

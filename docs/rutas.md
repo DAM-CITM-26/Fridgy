@@ -10,6 +10,7 @@ Layout (cabecera y menú inferior)
 ├── /             → Inicio (Mi nevera)
 ├── /recetas      → Recetas
 ├── /receta/:id   → DetalleReceta
+├── /compra       → Compra
 └── *             → NoEncontrado
 
 ## Funcionamiento
@@ -17,17 +18,21 @@ Layout (cabecera y menú inferior)
 - Layout contiene la cabecera y el menú inferior.
 - Outlet muestra la pantalla correspondiente.
 - NavLink permite navegar entre las secciones.
-- useParams recupera el ID de una receta.
+- La pestaña activa se identifica visualmente.
+- useParams recupera ID de una receta.
 - Las rutas inexistentes muestran NoEncontrado.
-- Compra permanece desactivada hasta el Sprint 3.
 
 ## Estado compartido
 
-App.jsx utiliza useNevera y proporciona los productos
-a Inicio mediante props.
+La aplicación utiliza React Context para compartir los datos entre las distintas pantallas.
 
-El estado permanece disponible durante la navegación,
-pero no se conserva después de recargar la página.
+NeveraProvider.jsx utiliza los hooks useNevera y useCompra para gestionar los productos de la nevera y los artículos de la lista de compra.
+
+Las pantallas acceden a los datos compartidos mediante useContext, sin necesidad de recibirlos directamente desde App.jsx.
+
+Los datos se almacenan en localStorage para conservarlos después de recargar o cerrar la aplicación.
+
+La nevera y la lista de compra se almacenan de forma independiente.
 
 
 ## Gestión de rutas y recetas inexistentes
