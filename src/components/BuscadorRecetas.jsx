@@ -1,5 +1,6 @@
 
 import { useRef } from 'react';
+import styles from './BuscadorRecetas.module.css';
 
 export default function BuscadorRecetas({ valor, onCambio }) {
   const referenciaInput = useRef(null);
@@ -10,17 +11,17 @@ export default function BuscadorRecetas({ valor, onCambio }) {
   }
 
   return (
-    <div className="field">
+    <div className={styles.campo}>
       <label htmlFor="buscar-receta">
         Buscar recetas por ingrediente
       </label>
 
-      <div className="buscador-recetas">
+      <div className={styles.fila}>
         <input
           ref={referenciaInput}
           id="buscar-receta"
           type="search"
-          className="buscador"
+          className={styles.entrada}
           placeholder="Ej. chicken, egg, tomato"
           value={valor}
           onChange={(evento) => onCambio(evento.target.value)}
@@ -29,7 +30,7 @@ export default function BuscadorRecetas({ valor, onCambio }) {
         {valor && (
           <button
             type="button"
-            className="btn btn-secundario"
+            className={styles.botonBorrar}
             onClick={limpiarBusqueda}
           >
             Borrar

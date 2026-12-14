@@ -1,28 +1,29 @@
 
 import { Link } from 'react-router';
+import styles from './TarjetaReceta.module.css';
 
 export default function TarjetaReceta({ receta }) {
   return (
     <Link
       to={`/receta/${encodeURIComponent(receta.id)}`}
-      className="card"
+      className={styles.tarjeta}
     >
       {receta.imagen ? (
         <img
           src={receta.imagen}
           alt={`Imagen de ${receta.nombre}`}
-          className="imagen-tarjeta-receta"
+          className={styles.imagen}
           loading="lazy"
         />
       ) : (
-        <div className="portada" aria-hidden="true">
+        <div className={styles.portada} aria-hidden="true">
           🍽️
         </div>
       )}
 
-      <div className="card-cuerpo">
+      <div className={styles.cuerpo}>
         <h3>{receta.nombre}</h3>
-        <span className="card-meta">Ver receta</span>
+        <span className={styles.meta}>Ver receta</span>
       </div>
     </Link>
   );

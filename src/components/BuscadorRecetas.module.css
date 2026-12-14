@@ -1,0 +1,54 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  font-size: 0.9rem;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.entrada {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+
+  font: inherit;
+  padding: 10px 12px;
+
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.botonBorrar {
+  flex: none;
+
+  padding: 10px 18px;
+  border: 1px solid var(--color-primario);
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--color-primario);
+
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.entrada:focus-visible,
+.botonBorrar:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+@media (max-width: 360px) {
+  .fila {
+    flex-wrap: wrap;
+  }
+}
