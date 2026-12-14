@@ -1,3 +1,4 @@
+import styles from './FilaProducto.module.css';
 import EtiquetaCaducidad from './EtiquetaCaducidad.jsx';
 import { fechaCorta, diasHasta } from '../utils/logica.js';
 
@@ -11,18 +12,15 @@ export default function FilaProducto({
   const inicial = nombre[0]?.toUpperCase() || '?';
 
   return (
-    <li>
-      <span
-        className="avatar"
-        style={{ background: 'var(--color-primario)' }}
-      >
+    <li className={styles.fila}>
+      <span className={styles.avatar}>
         {inicial}
       </span>
 
-      <div className="crece">
+      <div className={styles.contenido}>
         <h3>{nombre}</h3>
 
-        <p className="card-meta">
+        <p className={styles.metadatos}>
           {producto.cantidad} {producto.unidad}
           {' · caduca el '}
           {fechaCorta(producto.caduca)}
@@ -35,7 +33,7 @@ export default function FilaProducto({
 
       <button
         type="button"
-        className="btn-icono"
+        className={styles.botonEliminar}
         onClick={() => onEliminar(producto.id)}
         aria-label={`Eliminar ${nombre} de la nevera`}
       >

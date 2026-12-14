@@ -1,4 +1,4 @@
-
+import styles from './FormularioProducto.module.css';
 import { useState } from 'react';
 
 const formularioInicial = {
@@ -39,13 +39,13 @@ export default function FormularioProducto({ onAnadir }) {
 
   return (
     <form
-      className="formulario stack"
+      className={styles.formulario}
       aria-label="Añadir producto"
       onSubmit={enviarFormulario}
     >
       <h2>Añadir producto</h2>
 
-      <label className="field">
+      <label className={styles.campo}>
         Nombre
         <input
           name="nombre"
@@ -57,8 +57,8 @@ export default function FormularioProducto({ onAnadir }) {
         />
       </label>
 
-      <div className="row">
-        <label className="field" style={{ flex: 1 }}>
+      <div className={styles.filaCampos}>
+        <label className={`${styles.campo} ${styles.flexible}`}>
           Cantidad
           <input
             name="cantidad"
@@ -70,7 +70,7 @@ export default function FormularioProducto({ onAnadir }) {
           />
         </label>
 
-        <label className="field" style={{ flex: 1 }}>
+        <label className={`${styles.campo} ${styles.flexible}`}>
           Unidad
           <select
             name="unidad"
@@ -85,7 +85,7 @@ export default function FormularioProducto({ onAnadir }) {
         </label>
       </div>
 
-      <label className="field">
+      <label className={styles.campo}>
         Caduca el
         <input
           name="caduca"
@@ -96,7 +96,7 @@ export default function FormularioProducto({ onAnadir }) {
         />
       </label>
 
-      <button className="btn" type="submit">
+      <button className={styles.boton} type="submit">
         Añadir a la nevera
       </button>
     </form>
