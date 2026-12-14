@@ -133,3 +133,27 @@ También se han sustituido los estilos en línea de `FormularioProducto.jsx` y `
 Las variables de diseño y los estilos globales compartidos se mantienen en `src/index.css`.
 
 Esta migración afecta únicamente a la presentación visual y no modifica las funcionalidades de la nevera.
+
+## 8. Estilos de Recetas — Sprint 3
+
+Los componentes de las pantallas Recetas y DetalleReceta utilizan CSS Modules para mantener sus estilos separados de los demás componentes de Fridgy.
+
+Se han creado los siguientes archivos:
+
+| Componente | CSS Module |
+|---|---|
+| BuscadorRecetas | `src/components/BuscadorRecetas.module.css` |
+| TarjetaReceta | `src/components/TarjetaReceta.module.css` |
+| ListaRecetas | `src/components/ListaRecetas.module.css` |
+| Recetas | `src/pages/Recetas.module.css` |
+| DetalleReceta | `src/pages/DetalleReceta.module.css` |
+
+Los componentes importan sus estilos mediante CSS Modules, evitando que las clases de una pantalla afecten a otras.
+
+La migración mantiene los estados de carga, error, ausencia de resultados y visualización de recetas.
+
+También se conservan las etiquetas que identifican los ingredientes de una receta en la nevera.
+
+Las variables de diseño y los estilos globales compartidos continúan en `src/index.css`.
+
+Esta migración afecta únicamente a la presentación visual y no modifica las consultas a TheMealDB ni la lógica de los hooks.

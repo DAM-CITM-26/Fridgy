@@ -1,5 +1,5 @@
-
 import useRecetas from '../hooks/useRecetas.js';
+import styles from './Recetas.module.css';
 
 import BuscadorRecetas from '../components/BuscadorRecetas.jsx';
 import ListaRecetas from '../components/ListaRecetas.jsx';
@@ -17,7 +17,7 @@ export default function Recetas() {
   const hayBusqueda = busqueda.trim().length > 0;
 
   return (
-    <section className="seccion stack">
+    <section className={styles.pagina}>
       <h2>Recetas</h2>
 
       <BuscadorRecetas
@@ -26,7 +26,7 @@ export default function Recetas() {
       />
 
       {!hayBusqueda && (
-        <p className="card-meta">
+        <p className={styles.ayuda}>
           Escribe un ingrediente para buscar recetas.
         </p>
       )}
@@ -38,14 +38,14 @@ export default function Recetas() {
       )}
 
       {hayBusqueda && error && (
-        <div className="estado-recetas" role="alert">
+        <div className={styles.estado} role="alert">
           <h3>Error</h3>
 
           <p>No se han podido cargar las recetas.</p>
 
           <button
             type="button"
-            className="btn"
+            className={styles.boton}
             onClick={reintentar}
           >
             Reintentar
@@ -57,7 +57,7 @@ export default function Recetas() {
         !cargando &&
         !error &&
         recetas.length === 0 && (
-          <div className="estado-recetas">
+          <div className={styles.estado}>
             <h3>Sin resultados</h3>
             <p>No encontramos recetas con ese ingrediente.</p>
           </div>
@@ -67,7 +67,7 @@ export default function Recetas() {
         !cargando &&
         !error &&
         recetas.length > 0 && (
-          <section className="stack">
+          <section className={styles.resultados}>
             <h3>Resultados</h3>
 
             <ListaRecetas recetas={recetas} />
