@@ -59,3 +59,31 @@ export function eliminarProducto(productos, id) {
     (producto) => producto.id !== id
   );
 }
+
+export function clasificarAvisosCaducidad(productos, hoy) {
+  const caducados = [];
+  const proximos = [];
+
+  for (const producto of productos) {
+    const dias = diasHasta(producto.caduca, hoy);
+
+    if (dias < 0) {
+      caducados.push({
+        id: producto.id,
+        nombre: producto.nombre,
+        dias
+      });
+    } else if (dias <= 3) {
+      proximos.push({
+        id: producto.id,
+        nombre: producto.nombre,
+        dias
+      });
+    }
+  }
+
+  return {
+    caducados,
+    proximos
+  };
+}
