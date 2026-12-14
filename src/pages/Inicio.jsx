@@ -1,5 +1,7 @@
 import { useContext } from 'react';
 
+import styles from './Inicio.module.css';
+
 import NeveraContext from '../context/NeveraContext.js';
 
 import ListaProductos from '../components/ListaProductos.jsx';
@@ -27,7 +29,7 @@ export default function Inicio() {
     <>
       <h2>Mi nevera</h2>
 
-      <section className="seccion stack">
+      <section className={styles.seccionLista}>
         <AvisoCaducidad
           productos={productos}
           hoy={hoy}
@@ -41,7 +43,7 @@ export default function Inicio() {
       </section>
 
 
-      <section className="seccion">
+      <section className={styles.seccionFormulario}>
         <FormularioProducto
           onAnadir={agregarProducto}
         />

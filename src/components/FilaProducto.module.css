@@ -1,0 +1,67 @@
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+
+  padding: var(--espacio-3);
+
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  flex: none;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-primario);
+  color: #FFFFFF;
+
+  font-weight: 700;
+}
+
+.contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+.metadatos {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.botonEliminar {
+  flex: none;
+
+  border: none;
+  background: transparent;
+
+  font: inherit;
+  font-size: 1.4rem;
+
+  cursor: pointer;
+  padding: var(--espacio-1);
+}
+
+.botonEliminar:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+@media (max-width: 360px) {
+  .fila {
+    flex-wrap: wrap;
+  }
+
+  .botonEliminar {
+    margin-left: auto;
+  }
+}
