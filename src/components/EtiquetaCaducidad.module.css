@@ -1,0 +1,27 @@
+
+.etiqueta {
+  display: inline-block;
+
+  padding: 5px 12px;
+  border-radius: 999px;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.caducado {
+  background-color: #f8dede;
+  color: #842020;
+}
+
+.caducaPronto {
+  background-color: #ffedd0;
+  color: #925000;
+}
+
+.enBuenEstado {
+  background-color: #dff1e8;
+  color: #145b46;
+}

@@ -1,4 +1,4 @@
-
+import styles from './ListaProductos.module.css';
 import Vacio from './Vacio.jsx';
 import FilaProducto from './FilaProducto.jsx';
 
@@ -18,7 +18,7 @@ export default function ListaProductos({
   }
 
   return (
-    <ul className="list">
+    <ul className={styles.lista}>
       {productos.map((producto) => (
         <FilaProducto
           key={producto.id}
