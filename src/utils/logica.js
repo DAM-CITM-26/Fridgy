@@ -53,3 +53,9 @@ export function textoCaducidad(dias) {
   if (dias === 1) return '1 día';
   return `${dias} días`;
 }
+
+export function eliminarProducto(productos, id) {
+  return productos.filter(
+    (producto) => producto.id !== id
+  );
+}
