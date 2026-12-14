@@ -1,3 +1,6 @@
+import { useContext } from 'react';
+
+import NeveraContext from '../context/NeveraContext.js';
 
 import ListaProductos from '../components/ListaProductos.jsx';
 import FormularioProducto from '../components/FormularioProducto.jsx';
@@ -7,7 +10,11 @@ import {
   ordenarPorCaducidad
 } from '../utils/logica.js';
 
-export default function Inicio({ productos, onAnadir }) {
+export default function Inicio() {
+
+  const { productos, agregarProducto } =
+    useContext(NeveraContext);
+
   const hoy = fechaHoy(new Date());
 
   return (
@@ -22,7 +29,9 @@ export default function Inicio({ productos, onAnadir }) {
       </section>
 
       <section className="seccion">
-        <FormularioProducto onAnadir={onAnadir} />
+        <FormularioProducto
+          onAnadir={agregarProducto}
+        />
       </section>
     </>
   );

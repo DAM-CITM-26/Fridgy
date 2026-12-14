@@ -1,13 +1,16 @@
+import { useContext } from 'react';
+import NeveraContext from '../context/NeveraContext.js';
+
 import { Link, useParams } from 'react-router';
 
 import useReceta from '../hooks/useReceta.js';
 import { compararIngredientes } from '../utils/recetas.js';
 
-export default function DetalleReceta({ productos }) {
-  // Obtener el ID desde la URL
+export default function DetalleReceta() {
+  const { productos } = useContext(NeveraContext);
+
   const { id } = useParams();
 
-  // Consultar la receta mediante el custom hook
   const {
     receta,
     cargando,
@@ -16,12 +19,10 @@ export default function DetalleReceta({ productos }) {
     reintentar
   } = useReceta(id);
 
-  // Estado de carga
   if (cargando) {
     return <p>Cargando receta...</p>;
   }
 
-  // Error de conexión
   if (error) {
     return (
       <section className="seccion stack">
@@ -38,7 +39,6 @@ export default function DetalleReceta({ productos }) {
     );
   }
 
-  // Receta inexistente
   if (noEncontrada) {
     return (
       <section className="seccion stack">
@@ -53,7 +53,6 @@ export default function DetalleReceta({ productos }) {
     return null;
   }
 
-  // Comparar los ingredientes con la nevera
   const ingredientes = compararIngredientes(
     receta.ingredientes,
     productos

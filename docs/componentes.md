@@ -56,3 +56,21 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 La navegación se organiza mediante React Router y `Layout.jsx`, que utiliza `Outlet` para mostrar la pantalla activa.
 
 Las consultas a la API se mantienen en `src/data/api.js` y los cálculos se realizan mediante funciones puras en `src/utils/`.
+
+## 6. Estado compartido y persistencia — Sprint 3
+
+La aplicación utiliza React Context para compartir
+el estado de los productos entre las pantallas.
+
+`NeveraContext.js` crea el contexto y
+`NeveraProvider.jsx` proporciona los datos a la aplicación.
+
+El hook `useNevera.js` gestiona los productos y utiliza
+`localStorage` para conservarlos después de cerrar
+y volver a abrir Fridgy.
+
+Las pantallas `Inicio.jsx` y `DetalleReceta.jsx`
+acceden al estado compartido mediante `useContext`.
+
+Las consultas a TheMealDB continúan centralizadas
+en `src/data/api.js`.
