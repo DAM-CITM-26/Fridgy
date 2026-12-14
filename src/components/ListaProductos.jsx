@@ -2,7 +2,12 @@
 import Vacio from './Vacio.jsx';
 import FilaProducto from './FilaProducto.jsx';
 
-export default function ListaProductos({ productos, hoy }) {
+export default function ListaProductos({
+    productos,
+    hoy,
+    onEliminar
+  }) {
+
   if (productos.length === 0) {
     return (
       <Vacio
@@ -19,6 +24,7 @@ export default function ListaProductos({ productos, hoy }) {
           key={producto.id}
           producto={producto}
           hoy={hoy}
+          onEliminar={onEliminar}
         />
       ))}
     </ul>

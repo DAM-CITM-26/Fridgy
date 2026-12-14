@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react';
 
 import datos from '../data/datos.json';
-import { anadirProducto } from '../utils/logica.js';
+import {
+  anadirProducto,
+  eliminarProducto
+} from '../utils/logica.js';
+
 
 const CLAVE_NEVERA = 'fridgy-productos';
 
@@ -44,8 +48,16 @@ export default function useNevera() {
     );
   }
 
+  function quitarProducto(id) {
+    setProductos((anteriores) =>
+      eliminarProducto(anteriores, id)
+    );
+  }
+
+
   return {
     productos,
-    agregarProducto
+    agregarProducto,
+    quitarProducto
   };
 }

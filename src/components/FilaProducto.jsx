@@ -1,7 +1,12 @@
 import EtiquetaCaducidad from './EtiquetaCaducidad.jsx';
 import { fechaCorta, diasHasta } from '../utils/logica.js';
 
-export default function FilaProducto({ producto, hoy }) {
+export default function FilaProducto({
+    producto,
+    hoy,
+    onEliminar
+  }) {
+
   const nombre = producto?.nombre?.trim() || 'Producto sin nombre';
   const inicial = nombre[0]?.toUpperCase() || '?';
 
@@ -31,11 +36,10 @@ export default function FilaProducto({ producto, hoy }) {
       <button
         type="button"
         className="btn-icono"
-        disabled
-        title="Disponible en el Sprint 3"
-        aria-label={`Quitar ${nombre} (Sprint 3)`}
+        onClick={() => onEliminar(producto.id)}
+        aria-label={`Eliminar ${nombre} de la nevera`}
       >
-        🗑️
+        <span aria-hidden="true">🗑️</span>
       </button>
     </li>
   );
