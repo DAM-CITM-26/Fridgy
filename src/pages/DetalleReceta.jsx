@@ -1,5 +1,6 @@
 import { useContext } from 'react';
 import NeveraContext from '../context/NeveraContext.js';
+import styles from './DetalleReceta.module.css';
 
 import { Link, useParams } from 'react-router';
 
@@ -25,11 +26,11 @@ export default function DetalleReceta() {
 
   if (error) {
     return (
-      <section className="seccion stack">
+      <section className={styles.seccion}>
         <h2>Error al cargar la receta</h2>
         <p>{error}</p>
         <button
-          className="btn"
+          className={styles.boton}
           type="button"
           onClick={reintentar}
         >
@@ -41,7 +42,7 @@ export default function DetalleReceta() {
 
   if (noEncontrada) {
     return (
-      <section className="seccion stack">
+      <section className={styles.seccion}>
         <h2>Receta no encontrada</h2>
         <p>No existe ninguna receta con este identificador.</p>
         <Link to="/recetas">Volver a recetas</Link>
@@ -59,7 +60,7 @@ export default function DetalleReceta() {
   );
 
   return (
-    <article className="stack">
+    <article className={styles.detalle}>
 
       <Link to="/recetas" className="btn">
         ← Volver a recetas
@@ -71,35 +72,35 @@ export default function DetalleReceta() {
         <img
           src={receta.imagen}
           alt={`Imagen de ${receta.nombre}`}
-          className="imagen-receta"
+          className={styles.imagen}
         />
       )}
 
-      <section className="seccion stack">
+      <section className={styles.seccion}>
         <h3>Ingredientes</h3>
 
-        <ul className="list">
+        <ul className={styles.lista}>
           {ingredientes.map((ingrediente, index) => (
             <li
-              className="ingrediente-receta"
+              className={styles.ingrediente}
               key={`${ingrediente.nombre}-${index}`}
             >
-              <div className="crece">
+              <div className={styles.contenido}>
                 <strong>{ingrediente.nombre}</strong>
 
                 {ingrediente.cantidad && (
-                  <p className="card-meta">
+                  <p className={styles.cantidad}>
                     {ingrediente.cantidad}
                   </p>
                 )}
               </div>
 
               <span
-                className={
+                className={`${styles.etiqueta} ${
                   ingrediente.disponible
-                    ? 'tag ingrediente-disponible'
-                    : 'tag ingrediente-no-identificado'
-                }
+                    ? styles.disponible
+                    : styles.noIdentificado
+                }`}
               >
                 {ingrediente.disponible
                   ? 'Identificado en mi nevera'
@@ -110,10 +111,10 @@ export default function DetalleReceta() {
         </ul>
       </section>
 
-      <section className="seccion stack">
+      <section className={styles.seccion}>
         <h3>Preparación</h3>
 
-        <p className="instrucciones-receta">
+        <p className={styles.instrucciones}>
           {receta.instrucciones ||
             'Instrucciones no disponibles.'}
         </p>
