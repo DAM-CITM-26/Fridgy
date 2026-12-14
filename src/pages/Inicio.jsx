@@ -12,8 +12,12 @@ import {
 
 export default function Inicio() {
 
-  const { productos, agregarProducto } =
-    useContext(NeveraContext);
+  const {
+    productos,
+    agregarProducto,
+    quitarProducto
+  } = useContext(NeveraContext);
+
 
   const hoy = fechaHoy(new Date());
 
@@ -25,6 +29,7 @@ export default function Inicio() {
         <ListaProductos
           productos={ordenarPorCaducidad(productos)}
           hoy={hoy}
+          onEliminar={quitarProducto}
         />
       </section>
 

@@ -9,8 +9,8 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 | Layout | `src/components/Layout.jsx` | Estructura común de la aplicación con cabecera, contenido y navegación inferior. |
 | MenuInferior | `src/components/MenuInferior.jsx` | Permite navegar entre Mi nevera y Recetas mediante React Router. |
 | Vacio | `src/components/Vacio.jsx` | Muestra un mensaje cuando no hay productos. |
-| FilaProducto | `src/components/FilaProducto.jsx` | Representa un producto de la nevera con su información y caducidad. |
-| ListaProductos | `src/components/ListaProductos.jsx` | Recorre y muestra los productos de la nevera. |
+| FilaProducto | `src/components/FilaProducto.jsx` | Representa un producto de la nevera con su información, caducidad y botón para eliminarlo. |
+| ListaProductos | `src/components/ListaProductos.jsx` | Muestra los productos de la nevera y comunica las acciones de eliminación mediante callbacks. |
 | FormularioProducto | `src/components/FormularioProducto.jsx` | Formulario controlado para añadir productos. |
 | EtiquetaCaducidad | `src/components/EtiquetaCaducidad.jsx` | Muestra el estado de caducidad de un producto. |
 | BuscadorRecetas | `src/components/BuscadorRecetas.jsx` | Permite introducir el ingrediente que se quiere buscar. |
@@ -33,7 +33,7 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 
 | Hook | Archivo | Función |
 |---|---|---|
-| useNevera | `src/hooks/useNevera.js` | Gestiona el estado de los productos y permite añadir nuevos alimentos. |
+| useNevera | `src/hooks/useNevera.js` | Gestiona los productos de la nevera, permite añadirlos y eliminarlos y conserva los cambios en localStorage. |
 | useRecetas | `src/hooks/useRecetas.js` | Gestiona la búsqueda de recetas, la carga, los errores y los reintentos. |
 | useReceta | `src/hooks/useReceta.js` | Consulta una receta por su identificador y gestiona sus estados. |
 | useCompra | `src/hooks/useCompra.js` | Gestiona los artículos de compra y su persistencia en localStorage. |
@@ -44,7 +44,7 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 |---|---|
 | `src/data/datos.json` | Contiene los productos de ejemplo de la nevera. |
 | `src/data/api.js` | Centraliza las consultas a TheMealDB. |
-| `src/utils/logica.js` | Contiene las funciones puras relacionadas con los productos y la caducidad. |
+| `src/utils/logica.js` | Contiene las funciones puras para gestionar la caducidad, ordenar productos y añadir o eliminar alimentos de la nevera. |
 | `src/utils/recetas.js` | Contiene las funciones para adaptar los datos de TheMealDB y comparar ingredientes. |
 | `src/utils/compra.js` | Contiene las funciones puras para añadir, marcar y eliminar artículos de compra. |
 
@@ -61,6 +61,19 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 La navegación se organiza mediante React Router y `Layout.jsx`, que utiliza `Outlet` para mostrar la pantalla activa.
 
 Las consultas a la API se mantienen en `src/data/api.js` y los cálculos se realizan mediante funciones puras en `src/utils/`.
+
+La eliminación de alimentos se realiza mediante un callback
+que pasa de `Inicio.jsx` a `ListaProductos.jsx` y
+`FilaProducto.jsx`.
+
+Cuando el usuario pulsa el botón de eliminar,
+se comunica el identificador del producto al hook
+`useNevera.js`.
+
+El hook actualiza el estado utilizando la función pura
+`eliminarProducto()` de `src/utils/logica.js`.
+
+Los cambios se conservan mediante `localStorage`.
 
 ## 6. Estado compartido y persistencia — Sprint 3
 
