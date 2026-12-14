@@ -16,6 +16,8 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 | BuscadorRecetas | `src/components/BuscadorRecetas.jsx` | Permite introducir el ingrediente que se quiere buscar. |
 | TarjetaReceta | `src/components/TarjetaReceta.jsx` | Muestra el nombre, la imagen y el enlace al detalle de una receta. |
 | ListaRecetas | `src/components/ListaRecetas.jsx` | Recorre los resultados de búsqueda y muestra las tarjetas de recetas. |
+| FormularioCompra | `src/components/FormularioCompra.jsx` | Formulario controlado para añadir artículos a la lista de compra. |
+| FilaCompra | `src/components/FilaCompra.jsx` | Muestra un artículo y permite marcarlo como comprado o eliminarlo. |
 
 ## 2. Pantallas
 
@@ -25,6 +27,7 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 | Recetas | `src/pages/Recetas.jsx` | Integra el buscador y muestra los resultados y estados de la API. |
 | DetalleReceta | `src/pages/DetalleReceta.jsx` | Muestra la información completa de una receta y compara sus ingredientes con la nevera. |
 | NoEncontrado | `src/pages/NoEncontrado.jsx` | Muestra un mensaje cuando el usuario accede a una ruta inexistente. |
+| Compra | `src/pages/Compra.jsx` | Muestra la lista de compra y permite gestionar sus artículos. |
 
 ## 3. Custom hooks
 
@@ -33,6 +36,7 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 | useNevera | `src/hooks/useNevera.js` | Gestiona el estado de los productos y permite añadir nuevos alimentos. |
 | useRecetas | `src/hooks/useRecetas.js` | Gestiona la búsqueda de recetas, la carga, los errores y los reintentos. |
 | useReceta | `src/hooks/useReceta.js` | Consulta una receta por su identificador y gestiona sus estados. |
+| useCompra | `src/hooks/useCompra.js` | Gestiona los artículos de compra y su persistencia en localStorage. |
 
 ## 4. Datos y lógica
 
@@ -42,6 +46,7 @@ Este documento recoge la estructura de componentes, pantallas, hooks y funciones
 | `src/data/api.js` | Centraliza las consultas a TheMealDB. |
 | `src/utils/logica.js` | Contiene las funciones puras relacionadas con los productos y la caducidad. |
 | `src/utils/recetas.js` | Contiene las funciones para adaptar los datos de TheMealDB y comparar ingredientes. |
+| `src/utils/compra.js` | Contiene las funciones puras para añadir, marcar y eliminar artículos de compra. |
 
 ## 5. Comunicación entre componentes
 

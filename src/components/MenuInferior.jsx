@@ -43,20 +43,23 @@ export default function MenuInferior() {
         </span>
       </NavLink>
 
-      <button
-        type="button"
-        disabled
-        aria-label="Compra"
-
+      <NavLink
+          to="/compra"
+          className={({ isActive }) =>
+            isActive ? 'activa' : ''
+        }
+        
+        aria-label="Lista de la compra"
       >
         <span>
           <img
             src={calendario}
             alt=""
-            style={{ width: '30px', objectFit: 'cover' }}
+            width="30"
+            height="30"
           />
         </span>
-      </button>
+      </NavLink>
     </nav>
   );
 }

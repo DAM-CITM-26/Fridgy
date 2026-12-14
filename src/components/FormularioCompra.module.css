@@ -1,0 +1,72 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+
+  padding: var(--espacio-4);
+
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+
+  flex: 1;
+  min-width: 0;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  min-width: 0;
+
+  padding: 10px;
+
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+
+  font: inherit;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.fila {
+  display: flex;
+  gap: var(--espacio-3);
+}
+
+.boton {
+  padding: 12px 16px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: var(--color-primario);
+  color: var(--color-sobre-primario);
+
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.boton:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .fila {
+    flex-direction: column;
+  }
+}

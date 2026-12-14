@@ -160,3 +160,39 @@ TheMealDB con los productos almacenados en la nevera.
 
 Esta comparación evita indicar como disponible un
 ingrediente que no se puede identificar con seguridad.
+
+# 3. Lista de la compra — Sprint 3
+
+La entidad `ArticuloCompra` representa los productos que el usuario necesita comprar.
+
+Cada artículo contiene un identificador, un nombre, una cantidad, una unidad de medida y un estado que indica si el producto ya se ha comprado.
+
+| Campo | Tipo | Ejemplo |
+|---|---|---|
+| id | Number | 1 |
+| nombre | String | "Huevos" |
+| cantidad | Number | 6 |
+| unidad | String | "ud" |
+| comprado | Boolean | false |
+
+## Ejemplo JSON
+
+```json
+{
+  "id": 1,
+  "nombre": "Huevos",
+  "cantidad": 6,
+  "unidad": "ud",
+  "comprado": false
+}
+```
+
+## Gestión de los datos
+
+Los artículos de la lista de compra se gestionan mediante el hook `useCompra.js`, que permite añadir productos, modificar su estado de compra y eliminarlos.
+
+La lógica se encuentra en las funciones puras de `src/utils/compra.js`.
+
+Los datos se comparten mediante React Context y se almacenan en `localStorage` con la clave `fridgy-compra`, para conservarlos después de cerrar y volver a abrir la aplicación.
+
+La lista de compra se almacena de forma independiente de los productos de «Mi nevera».
