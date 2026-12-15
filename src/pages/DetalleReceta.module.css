@@ -106,3 +106,23 @@
   outline: 3px solid var(--color-acento);
   outline-offset: 2px;
 }
+
+.btnrct {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  align-self: flex-start;
+  margin-right: auto;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  background: var(--color-detalles);
+  color: var(--color-texto);
+  border: 2px solid var(--color-texto);
+}

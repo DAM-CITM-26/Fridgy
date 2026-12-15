@@ -4,7 +4,13 @@
 
   padding: var(--espacio-5) var(--espacio-4);
 }
-
+.imagen {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 0.5rem;
+}
 .icono {
   font-size: 2.5rem;
 }

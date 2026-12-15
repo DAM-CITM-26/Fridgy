@@ -1,11 +1,15 @@
 import styles from './Vacio.module.css';
 
-export default function Vacio({ icono, texto }) {
+export default function Vacio({ icono, imagen, texto }) {
   return (
     <div className={styles.vacio}>
-      <p className={styles.icono} aria-hidden="true">
-        {icono}
-      </p>
+      {imagen ? (
+        <img src={imagen} alt="" className={styles.imagen} aria-hidden="true" />
+      ) : (
+        <p className={styles.icono} aria-hidden="true">
+          {icono}
+        </p>
+      )}
 
       <p>{texto}</p>
     </div>
