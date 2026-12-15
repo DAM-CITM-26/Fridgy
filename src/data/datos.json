@@ -2,56 +2,56 @@
   "PRODUCTOS": [
     {
       "id": 1,
-      "nombre": "Leche de avena",
+      "nombre": "Oat Milk",
       "cantidad": 1,
       "unidad": "l",
       "caduca": "2026-12-05"
     },
     {
       "id": 2,
-      "nombre": "Huevos",
+      "nombre": "Eggs",
       "cantidad": 6,
       "unidad": "ud",
       "caduca": "2027-01-25"
     },
     {
       "id": 3,
-      "nombre": "Espinacas",
+      "nombre": "Spinach",
       "cantidad": 200,
       "unidad": "g",
       "caduca": "2026-12-17"
     },
     {
       "id": 4,
-      "nombre": "Yogur natural",
+      "nombre": "Yogurt",
       "cantidad": 4,
       "unidad": "ud",
       "caduca": "2026-12-15"
     },
     {
       "id": 5,
-      "nombre": "Tomates",
+      "nombre": "Tomatoes",
       "cantidad": 5,
       "unidad": "ud",
       "caduca": "2026-12-21"
     },
     {
       "id": 6,
-      "nombre": "Queso fresco",
+      "nombre": "Cottage Cheese",
       "cantidad": 250,
       "unidad": "g",
       "caduca": "2026-11-19"
     },
     {
       "id": 7,
-      "nombre": "Pollo",
+      "nombre": "Chicken breast",
       "cantidad": 400,
       "unidad": "g",
       "caduca": "2026-11-18"
     },
     {
       "id": 8,
-      "nombre": "Zanahorias",
+      "nombre": "Carrots",
       "cantidad": 1,
       "unidad": "kg",
       "caduca": "2026-11-30"
