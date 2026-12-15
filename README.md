@@ -26,8 +26,7 @@ docs: model de dades i components de cada pantalla.
 
 Fridgy está publicada mediante GitHub Pages.
 
-<!-- Falta demanar-li al profe! -->
-**URL pública:** 
+**URL pública:** https://dam-citm-26.github.io/Fridgy/ 
 
 La aplicación utiliza React Router con `HashRouter`
 para permitir la navegación en GitHub Pages.
