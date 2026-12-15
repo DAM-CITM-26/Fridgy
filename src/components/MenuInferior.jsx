@@ -1,26 +1,34 @@
-
 import { NavLink, useLocation } from 'react-router';
 
 import nevera from '../images/nevera.png';
 import recetas from '../images/recetas.png';
 import calendario from '../images/calendario.png';
 
+import styles from './MenuInferior.module.css';
+
 export default function MenuInferior() {
   const { pathname } = useLocation();
 
   return (
-    <nav className="pestanas" aria-label="Menú principal">
+    <nav
+      className={styles.pestanas}
+      aria-label="Menú principal"
+    >
       <NavLink
         to="/"
         end
-        className={({ isActive }) => isActive ? 'activa' : ''}
+        className={({ isActive }) =>
+          `${styles.enlace} ${
+            isActive ? styles.activa : ''
+          }`
+        }
         aria-label="Mi nevera"
       >
-        <span>
+        <span className={styles.icono}>
           <img
             src={nevera}
             alt=""
-            style={{ width: '30px', objectFit: 'cover' }}
+            className={styles.imagen}
           />
         </span>
       </NavLink>
@@ -28,35 +36,37 @@ export default function MenuInferior() {
       <NavLink
         to="/recetas"
         className={({ isActive }) =>
-          isActive || pathname.startsWith('/receta/')
-            ? 'activa'
-            : ''
+          `${styles.enlace} ${
+            isActive || pathname.startsWith('/receta/')
+              ? styles.activa
+              : ''
+          }`
         }
         aria-label="Recetas"
       >
-        <span>
+        <span className={styles.icono}>
           <img
             src={recetas}
             alt=""
-            style={{ width: '30px', objectFit: 'cover' }}
+            className={styles.imagen}
           />
         </span>
       </NavLink>
 
       <NavLink
-          to="/compra"
-          className={({ isActive }) =>
-            isActive ? 'activa' : ''
+        to="/compra"
+        className={({ isActive }) =>
+          `${styles.enlace} ${
+            isActive ? styles.activa : ''
+          }`
         }
-        
         aria-label="Lista de la compra"
       >
-        <span>
+        <span className={styles.icono}>
           <img
             src={calendario}
             alt=""
-            width="30"
-            height="30"
+            className={styles.imagen}
           />
         </span>
       </NavLink>
