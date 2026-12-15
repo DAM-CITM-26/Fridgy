@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router';
+import { HashRouter } from 'react-router';
 
 import NeveraProvider from './context/NeveraProvider.jsx';
 
@@ -9,10 +9,10 @@ import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <HashRouter>
       <NeveraProvider>
         <App />
       </NeveraProvider>
-    </BrowserRouter>
+    </HashRouter>
   </StrictMode>
 );

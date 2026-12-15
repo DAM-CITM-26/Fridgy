@@ -1,8 +1,16 @@
 
 # Rutas de Fridgy — Sprint 2
 
-La aplicación utiliza React Router para permitir la
-navegación entre pantallas sin recargar la página.
+La aplicación utiliza React Router con `HashRouter`
+para permitir la navegación entre pantallas sin
+recargar la página.
+
+Se utiliza `HashRouter` para evitar errores al acceder
+directamente a las rutas de la aplicación publicada
+en GitHub Pages.
+
+Las rutas internas se mantienen, pero las direcciones
+publicadas incorporan el símbolo `#`.
 
 ## Árbol de rutas
 
@@ -63,3 +71,23 @@ de error y la opción de reintentar la consulta.
 
 De esta forma, se evita mostrar una pantalla vacía
 cuando una ruta o una receta no existe.
+
+
+## Publicación — Sprint 3
+
+Fridgy se publica mediante GitHub Pages.
+
+La aplicación utiliza la ruta base `/Fridgy/` y
+`HashRouter` para gestionar la navegación.
+
+Las pantallas publicadas tienen el siguiente formato:
+
+| Pantalla | Ruta publicada |
+|---|---|
+| Mi nevera | `/Fridgy/#/` |
+| Recetas | `/Fridgy/#/recetas` |
+| Detalle de receta | `/Fridgy/#/receta/:id` |
+| Compra | `/Fridgy/#/compra` |
+
+La configuración de publicación se encuentra en
+`vite.config.js` y `.github/workflows/deploy.yml`.
