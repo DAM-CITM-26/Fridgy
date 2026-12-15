@@ -1,6 +1,7 @@
 import styles from './ListaProductos.module.css';
 import Vacio from './Vacio.jsx';
 import FilaProducto from './FilaProducto.jsx';
+import tumbleweed from '../images/tumbleweed.png';
 
 export default function ListaProductos({
     productos,
@@ -11,8 +12,8 @@ export default function ListaProductos({
   if (productos.length === 0) {
     return (
       <Vacio
-        icono="🧊"
-        texto="Tu nevera está vacía. Añade tu primer producto."
+          imagen={tumbleweed}        
+          texto="Tu nevera está vacía. Añade tu primer producto."
       />
     );
   }

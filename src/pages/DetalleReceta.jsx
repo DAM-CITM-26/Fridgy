@@ -62,7 +62,7 @@ export default function DetalleReceta() {
   return (
     <article className={styles.detalle}>
 
-      <Link to="/recetas" className="btn">
+      <Link to="/recetas" className={styles.btnrct}>
         ← Volver a recetas
       </Link>
 

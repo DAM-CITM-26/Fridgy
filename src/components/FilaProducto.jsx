@@ -1,7 +1,7 @@
 import styles from './FilaProducto.module.css';
 import EtiquetaCaducidad from './EtiquetaCaducidad.jsx';
 import { fechaCorta, diasHasta } from '../utils/logica.js';
-
+import eliminar from '../images/eliminar.png';
 export default function FilaProducto({
     producto,
     hoy,
@@ -31,13 +31,8 @@ export default function FilaProducto({
         dias={diasHasta(producto.caduca, hoy)}
       />
 
-      <button
-        type="button"
-        className={styles.botonEliminar}
-        onClick={() => onEliminar(producto.id)}
-        aria-label={`Eliminar ${nombre} de la nevera`}
-      >
-        <span aria-hidden="true">🗑️</span>
+      <button type="button" className={styles.botonEliminar} onClick={() => onEliminar(producto.id)} aria-label={`Eliminar ${nombre} de la nevera`}>
+        <span aria-hidden="true"><img src={eliminar} alt="Eliminar" /></span>      
       </button>
     </li>
   );
