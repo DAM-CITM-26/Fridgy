@@ -1,0 +1,63 @@
+.pestanas {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+
+  height: var(--alto-pestanas);
+
+  display: flex;
+
+  background: var(--color-primario);
+  border-top: 1px solid var(--color-borde);
+}
+
+.enlace {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 44px;
+
+  border: none;
+  background: transparent;
+
+  color: var(--color-sobre-primario);
+  text-decoration: none;
+
+  font: inherit;
+  font-size: 0.75rem;
+
+  cursor: pointer;
+}
+
+.activa {
+  color: var(--color-sobre-primario);
+  font-weight: 600;
+
+  background: rgba(255, 255, 255, 0.18);
+
+  box-shadow: inset 0 3px 0 var(--color-detalles);
+}
+
+.icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagen {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+}
+
+.enlace:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: -3px;
+}

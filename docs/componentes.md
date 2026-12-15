@@ -157,3 +157,38 @@ También se conservan las etiquetas que identifican los ingredientes de una rece
 Las variables de diseño y los estilos globales compartidos continúan en `src/index.css`.
 
 Esta migración afecta únicamente a la presentación visual y no modifica las consultas a TheMealDB ni la lógica de los hooks.
+
+## 9. Estilos comunes — Sprint 3
+
+Los componentes comunes de Fridgy utilizan CSS Modules
+para mantener sus estilos separados de los demás
+componentes de la aplicación.
+
+Se han creado los siguientes archivos:
+
+| Componente | CSS Module |
+|---|---|
+| Layout | `src/components/Layout.module.css` |
+| MenuInferior | `src/components/MenuInferior.module.css` |
+| NoEncontrado | `src/pages/NoEncontrado.module.css` |
+
+`Layout.jsx` utiliza su CSS Module para definir
+los estilos de la cabecera y del contenido principal.
+
+`MenuInferior.jsx` utiliza su CSS Module para gestionar
+la barra de navegación, las imágenes y la pestaña activa.
+
+Se han eliminado los estilos en línea de las imágenes
+del menú inferior, siguiendo las observaciones del
+profesor en el Sprint 2.
+
+`NoEncontrado.jsx` utiliza su CSS Module para mostrar
+el mensaje de ruta inexistente y el enlace para volver
+a Mi nevera.
+
+Las variables de diseño, la tipografía y los estilos
+globales compartidos se mantienen en `src/index.css`.
+
+También se han revisado las reglas globales para
+eliminar únicamente aquellas que han dejado de
+utilizarse después de la migración.

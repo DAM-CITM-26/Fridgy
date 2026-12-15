@@ -1,0 +1,41 @@
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--espacio-3);
+
+  padding: var(--espacio-4);
+
+  padding-inline: max(
+    var(--espacio-4),
+    calc((100% - 720px) / 2 + var(--espacio-4))
+  );
+
+  background: var(--color-primario);
+  color: var(--color-sobre-primario);
+
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.cabecera h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.contenido {
+  max-width: 720px;
+  margin: 0 auto;
+
+  padding: var(--espacio-4);
+
+  padding-bottom: calc(
+    var(--alto-pestanas) + var(--espacio-5)
+  );
+}
