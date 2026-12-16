@@ -71,8 +71,10 @@ export default function DetalleReceta() {
       {receta.imagen && (
         <img
           src={receta.imagen}
-          alt={`Imagen de ${receta.nombre}`}
+          alt={receta.nombre}
           className={styles.imagen}
+          fetchPriority="high"
+          decoding="async"
         />
       )}
 
